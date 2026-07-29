@@ -33,8 +33,8 @@ DEP = $(OBJ:$(OBJDIR)/%.o=$(DEPDIR)/%.d)
 
 # Compiler and Compiler options
 CXX = g++
-CXXFLAGS += -Wall -I./include 
-LDFLAGS = 
+CXXFLAGS += -Wall -I./include -I../Application/include
+LDFLAGS = -l:libboost_unit_test_framework.a
 
 # pre-compiled headers options
 
