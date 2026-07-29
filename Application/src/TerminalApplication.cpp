@@ -1,16 +1,15 @@
 #include <Impl/TerminalApplication.h>
-#include <Impl/CSVLoadWriter.h>
+#include <Impl/CSVReader.h>
+#include <Impl/CSVWriter.h>
 #include <Factory/ProductFactory.h>
 #include <Factory/OrderFactory.h>
+#include <Interface/ReadInterface.h>
 #include <Utils.h>
 
 TerminalApplication::TerminalApplication()
 {
-	m_productReadWriter = new CSVLoadWriter<Product> { "Products.csv", ProductFactory::GetInstance() };
-	m_orderReadWriter = new CSVLoadWriter<Order> { "Orders.csv", OrderFactory::GetInstance() };
-
-	m_productRepo = { m_productReadWriter };
-	m_orderRepo = { m_orderReadWriter };
+	m_productRepo = { new CSVReader<Product>{"Products.csv", ProductFactory::FromString} };
+	m_orderRepo = { new CSVReader<Order>{"Orders.csv", OrderFactory::FromString} };
 }
 
 void TerminalApplication::Start()
@@ -36,7 +35,7 @@ void TerminalApplication::Start()
 				Utilities::AddOrder(m_orderRepo); // Add order
 				break;
 			case 5:
-				Utilities::Remove<Product>(m_productRepo, "Product"); // Add product
+				Utilities::Remove<Product>(m_productRepo, "Product"); // remove product
 				break;
 			case 6:
 				Utilities::Remove<Order>(m_orderRepo, "Order"); // remove order
@@ -49,15 +48,15 @@ void TerminalApplication::Start()
 				break;
 		};
 
-	} while(true);
+	} while(userInput != 9);
 };
 
 
 TerminalApplication::~TerminalApplication()
 {
-	m_orderReadWriter->Write(m_orderRepo.Get());
-	m_productReadWriter->Write(m_productRepo.Get());
+	CSVWriter<Product> productWriter{"Products.csv", ProductFactory::ToString};
+	CSVWriter<Order> orderWriter {"Orders.csv", OrderFactory::ToString};
 
-	delete m_orderReadWriter;
-	delete m_productReadWriter;
+	productWriter.Write(m_productRepo.Get());
+	orderWriter.Write(m_orderRepo.Get());
 };

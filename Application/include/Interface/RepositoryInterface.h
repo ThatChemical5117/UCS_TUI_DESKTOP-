@@ -2,7 +2,7 @@
 #include <unordered_map>
 #include <iostream>
 
-#include <Interface/ReadWriteInterface.h>
+#include <Interface/ReadInterface.h>
 
 // Template class for manipulating a data source
 // Uses a Read-Write interface to read data in and write data out - allows a user to define concrete classes that take in from different data sources
@@ -14,12 +14,15 @@ protected:
 public:
 	// Constructor - The desired interface is provided by the caller
 	// the pointer is managed by the Repository Interface 
-	RepositoryInterface(ReadWriteInterface<T>* interface)
+	RepositoryInterface(ReadInterface<T>* interface)
 	{
 		if (interface != nullptr)
 			m_data = interface->Read();
 		else 
 			std::cout << "WARNING >> no valid Read-Write Interface available" << std::endl;
+
+		// Free the interface pointer
+		delete interface;
 	};
 
 	RepositoryInterface() = default;
@@ -35,7 +38,7 @@ public:
 		};
 	};
 
-	virtual T GetOne(int id)
+	[[nodiscard]] virtual T GetOne(int id)
 	{
 		try {
 			T item = m_data.at(id);
@@ -57,7 +60,7 @@ public:
 		return item;
 	};
 
-	virtual std::unordered_map<int, T>& Get()
+	[[nodiscard]] virtual std::unordered_map<int, T>& Get()
 	{
 		return m_data;
 	};

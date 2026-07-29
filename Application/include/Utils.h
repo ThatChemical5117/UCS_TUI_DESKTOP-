@@ -1,5 +1,6 @@
 #pragma once
 #include <unordered_map>
+#include <vector>
 
 #include <Model/Product.h>
 #include <Model/Order.h>
@@ -43,4 +44,5 @@ namespace Utilities
 		repo.Remove(id);
 	}
 
+	std::vector<std::string> splitWithDelimiter(const std::string &string, const char delimiter);
 }

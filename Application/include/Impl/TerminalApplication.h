@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Interface/ReadWriteInterface.h"
 #include <Model/Product.h>
 #include <Model/Order.h>
+#include <Impl/CSVReader.h>
 
 #include <Interface/Application.h>
 #include <Interface/RepositoryInterface.h>
@@ -18,7 +18,4 @@ public:
 public:
 	RepositoryInterface<Product> m_productRepo;
 	RepositoryInterface<Order> m_orderRepo;
-
-	ReadWriteInterface<Product>* m_productReadWriter = nullptr;
-	ReadWriteInterface<Order>* m_orderReadWriter = nullptr;
 };

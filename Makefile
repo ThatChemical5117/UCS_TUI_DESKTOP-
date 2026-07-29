@@ -8,16 +8,20 @@ endif
 
 #Add All project names, Project name should be the same as the Directory it is in
 # keep adding additional project names after 
-PROJECTS := Application 
+PROJECTS := Application UnitTests
 .PHONY: all clean $(PROJECTS) uninstall install 
 
 all: $(PROJECTS)
+
+UnitTests:
+	@echo "==== Building ($@) ($(config)) ===="
+	@$(MAKE) --no-print-directory -C $@ -f Makefile config=$(config)
 
 Application: 
 	@echo "==== Building ($@) ($(config)) ===="
 	@$(MAKE) --no-print-directory -C $@ -f Makefile config=$(config)
 
-#add Extra rules with the same format, Use name of directory that project is in 
+test: UnitTests
 
 install: all
 	@$(MAKE) --no-print-directory -C Application -f Makefile install config=$(config)
