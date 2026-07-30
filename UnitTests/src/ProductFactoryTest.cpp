@@ -1,10 +1,10 @@
-#include "../../Application/include/Factory/ProductFactory.h"
+#include <Factory/ProductFactory.h>
 #define BOOST_TEST_MODULE ProductFactoryTest
 #include <boost/test/unit_test.hpp>
 
 std::optional<Product> createValidProduct()
 {
-	return ProductFactory::FromString({"", "", "", "", "", ""});
+	return ProductFactory::FromString({"1231", "unknown", "this is unknown", "2332.00", "12", "entry"});
 };
 
 std::optional<Product> createInvalidProduct()
@@ -16,5 +16,5 @@ std::optional<Product> createInvalidProduct()
 BOOST_AUTO_TEST_CASE(ProductFactoryTest)
 {
 	BOOST_TEST(createValidProduct().has_value());
-	BOOST_TEST(createInvalidProduct().has_value());
+	BOOST_TEST(!createInvalidProduct().has_value());
 };

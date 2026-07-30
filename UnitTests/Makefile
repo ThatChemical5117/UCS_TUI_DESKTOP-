@@ -30,11 +30,10 @@ SRC = $(wildcard $(SRCDIR)/*.cpp)
 OBJ = $(SRC:$(SRCDIR)/%.cpp=$(OBJDIR)/%.o)
 DEP = $(OBJ:$(OBJDIR)/%.o=$(DEPDIR)/%.d)
 
-
 # Compiler and Compiler options
 CXX = g++
 CXXFLAGS += -Wall -I./include -I../Application/include
-LDFLAGS = -l:libboost_unit_test_framework.a
+LDFLAGS = obj/ProductFactory.o obj/Product.o -l:libboost_unit_test_framework.a
 
 # pre-compiled headers options
 
