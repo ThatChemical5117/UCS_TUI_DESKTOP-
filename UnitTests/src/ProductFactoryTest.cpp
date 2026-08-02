@@ -15,6 +15,6 @@ std::optional<Product> createInvalidProduct()
 
 BOOST_AUTO_TEST_CASE(ProductFactoryTest)
 {
-	BOOST_TEST(createValidProduct().has_value());
-	BOOST_TEST(!createInvalidProduct().has_value());
+	BOOST_TEST(ProductFactory::FromString({"1231", "unknown", "this is unknown", "2332.00", "12", "entry"}).has_value());
+	BOOST_TEST(!ProductFactory::FromString({""}).has_value());
 };
