@@ -1,5 +1,7 @@
 Application/.obj
 Application/.dep
+UnitTests/.obj
+UnitTests/.dep
 bin
 compile_commands.json
 Products.csv
