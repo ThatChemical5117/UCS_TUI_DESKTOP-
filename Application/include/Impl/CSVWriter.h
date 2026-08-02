@@ -11,17 +11,29 @@ private:
 	std::function<std::string(const T&)> m_itemParser;
 public:
 
-	CSVWriter(const std::string& filename, std::function<std::string(const T&)> parser)
-		: m_file { filename, ".csv" }, m_itemParser { parser }
-	{};
+	CSVWriter(const std::string& filename, std::function<std::string(const T&)> parser);
+			
+	void Write(const std::unordered_map<int, T>& input) override final;
 	
-	void Write(const std::unordered_map<int, T>& input) override final
-	{
-		m_file.Write([&input, this](std::ofstream& stream) -> void {
-			for (const auto& [key, item]: input)
-			{
-				stream << m_itemParser(item) << "\n";	
-			}
-		});
-	};
+};
+
+// ====================================================================================
+// ========================== Class implementation ====================================
+// ====================================================================================
+// ====================================================================================
+
+
+template<typename T>
+CSVWriter<T>::CSVWriter(const std::string& filename, std::function<std::string(const T&)> parser) : m_file { filename, ".csv" }, m_itemParser { parser }{};
+
+
+template<typename T>
+void CSVWriter<T>::Write(const std::unordered_map<int, T>& input)
+{
+	m_file.Write([&input, this](std::ofstream& stream) -> void {
+		for (const auto& [key, item]: input)
+		{
+			stream << m_itemParser(item) << "\n";	
+		}
+	});
 };
