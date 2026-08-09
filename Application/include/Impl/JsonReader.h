@@ -1,4 +1,5 @@
 #pragma once
+#include <exception>
 #include <fstream>
 #include <functional>
 #include <optional>
@@ -27,10 +28,6 @@ public:
 
 
 // ==================================================================================================================================
-
-
-
-
 // Implementation
 template<typename T>
 JsonReader<T>::JsonReader(const std::string& filename, std::function<std::optional<T> (nlohmann::json& json)> jsonObjectParser)
@@ -42,14 +39,17 @@ std::unordered_map<int, T> JsonReader<T>::Read()
 	std::unordered_map<int, T> storage;
 
 	m_file.Read([&storage, this](std::ifstream& stream) -> void {
-		nlohmann::json data = nlohmann::json::parse(stream);
+		try{
+			nlohmann::json data = nlohmann::json::parse(stream);
+			for (nlohmann::json& object: data)
+			{
+				std::optional<T> result = m_jsonObjectParser(object);
 
-		for (nlohmann::json& object: data)
-		{
-			std::optional<T> result = m_jsonObjectParser(object);
-
-			if (result.has_value())
-				storage.emplace(result.value().getId(), result.value());
+				if (result.has_value())
+					storage.emplace(result.value().getId(), result.value());
+			}
+		} catch (const std::exception& err){
+			return;
 		}
 	});
 
