@@ -1,3 +1,4 @@
+#include "Factory/JsonProductFactory.h"
 #include <Impl/TerminalApplication.h>
 #include <Impl/CSVReader.h>
 #include <Impl/CSVWriter.h>
@@ -6,9 +7,14 @@
 #include <Interface/ReadInterface.h>
 #include <Utils.h>
 
+#include <Impl/JsonReader.h>
+#include <Impl/JsonWriter.h>
+
+#include <Impl/JsonReader.h>
+
 TerminalApplication::TerminalApplication()
 {
-	m_productRepo = { new CSVReader<Product>{"Products.csv", ProductFactory::FromString} };
+	m_productRepo = { new JsonReader<Product>{"Products.json", JsonProductFactory::FromJson} };
 	m_orderRepo = { new CSVReader<Order>{"Orders.csv", OrderFactory::FromString} };
 }
 
@@ -54,7 +60,7 @@ void TerminalApplication::Start()
 
 TerminalApplication::~TerminalApplication()
 {
-	CSVWriter<Product> productWriter{"Products.csv", ProductFactory::ToString};
+	JsonWriter<Product> productWriter{"Products.json", JsonProductFactory::ToJson};
 	CSVWriter<Order> orderWriter {"Orders.csv", OrderFactory::ToString};
 
 	productWriter.Write(m_productRepo.Get());

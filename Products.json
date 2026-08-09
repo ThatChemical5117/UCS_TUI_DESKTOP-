@@ -1,0 +1,18 @@
+[
+    {
+        "_id": 1002,
+        "category": "entry",
+        "description": "Simple PC for light gamming",
+        "name": "Low level pc",
+        "price": "450.65",
+        "stock_count": 100
+    },
+    {
+        "_id": 1001,
+        "category": "ultimate",
+        "description": "Ultimate PC for gamers",
+        "name": "Ultimate PC",
+        "price": "3544.99",
+        "stock_count": 100
+    }
+]

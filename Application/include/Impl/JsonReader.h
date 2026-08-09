@@ -52,4 +52,6 @@ std::unordered_map<int, T> JsonReader<T>::Read()
 				storage.emplace(result.value().getId(), result.value());
 		}
 	});
+
+	return storage;
 }

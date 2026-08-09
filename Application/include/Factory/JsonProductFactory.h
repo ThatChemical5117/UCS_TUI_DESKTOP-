@@ -12,4 +12,6 @@ private:
 	JsonProductFactory() = default;		
 public:
 	static std::optional<Product> FromJson(nlohmann::json& json);
+	static nlohmann::json ToJson(const Product& product);
 };
+
