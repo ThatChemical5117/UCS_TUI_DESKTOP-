@@ -1,9 +1,11 @@
 #pragma once
 
-#include <string>
-#include <iostream>
+#include <Model/PCComponent.h>
 
-class Product
+#include <string>
+#include <vector>
+
+class Product: public PCComponent
 {
 public:
 	enum class Category
@@ -19,37 +21,23 @@ public:
 	static std::string_view CategoryToString(Product::Category category);
 	static Product::Category CategoryFromString(std::string str);
 
-
+public:
 	Product(int, std::string, std::string, std::string, int, Category);
 	Product();
-	
-	// Mutators
-	int getId() const;		
-	std::string getName() const;
-	std::string getDescription() const;
-	std::string getPrice() const;
+
+	// Accessors
 	int getStockCount() const;
 	Category getCategory() const;
 
-	void setId(int id);
-	void setName(std::string name);
-	void setDescription(std::string description);
-	void setPrice(std::string price);
+	// Mutators
 	void setStockCount(int stock);
 	void setCategory(Category category);
 
-	friend bool operator==(const Product& productA, const Product& productB);
-	friend std::ostream& operator<<(std::ostream& stream, const Product& product);
-
+	void AddComponent(const PCComponent&);
+	void RemoveComponent(const PCComponent&);
 private:
-	int m_id;
-	std::string m_name;
-	std::string m_description;
-	std::string m_price;
 	int m_stockCount;
 	Category m_category;
+
+	std::vector<PCComponent*> m_components;
 };
-
-// Friend print function
-//std::ostream& operator<<(std::ostream& stream, const Product& product);
-

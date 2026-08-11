@@ -1,0 +1,23 @@
+#include <Model/PCComponent.h>
+
+PCComponent::PCComponent()
+	: m_id { -1 }, m_name { "" }, m_componentCode {""}, m_description { "" }, m_price {}
+{}
+
+PCComponent::PCComponent(int id, std::string name, std::string componentCode, std::string description, std::string price)
+	: m_id { id }, m_name { name }, m_componentCode { componentCode }, m_description { description }, m_price { price }
+{};
+
+// Accessors
+int PCComponent::getId() const { return m_id; };
+std::string PCComponent::getName() const { return m_name; };
+std::string PCComponent::getComponentCode() const { return m_componentCode; };
+std::string PCComponent::getDescription() const { return m_description; };
+std::string PCComponent::getPrice() const { return m_price.getAmount(); };
+
+
+void PCComponent::setId(int id) { m_id = id; };
+void PCComponent::setName(std::string& name) { m_name = name; };
+void PCComponent::setComponentCode(std::string& code) { m_componentCode = code; };
+void PCComponent::setDescription(std::string& description) { m_description = description; };
+void PCComponent::setPrice(std::string& price) { m_price.setAmount(price); }
