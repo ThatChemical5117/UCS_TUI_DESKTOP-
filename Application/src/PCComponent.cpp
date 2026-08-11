@@ -15,9 +15,30 @@ std::string PCComponent::getComponentCode() const { return m_componentCode; };
 std::string PCComponent::getDescription() const { return m_description; };
 std::string PCComponent::getPrice() const { return m_price.getAmount(); };
 
-
+// Mutators
 void PCComponent::setId(int id) { m_id = id; };
 void PCComponent::setName(std::string& name) { m_name = name; };
 void PCComponent::setComponentCode(std::string& code) { m_componentCode = code; };
 void PCComponent::setDescription(std::string& description) { m_description = description; };
 void PCComponent::setPrice(std::string& price) { m_price.setAmount(price); }
+
+bool operator==(const PCComponent& a, const PCComponent& b)
+{
+
+	if (a.getComponentCode().compare(b.getComponentCode()) == 0)
+		return true;
+
+	return false;
+}
+
+std::ostream& operator<<(std::ostream& stream, const PCComponent& component) {
+	
+	stream << "\tID: " << component.getId();
+	stream << "\tName: " << component.getName();
+	stream << "\tCode: " << component.getComponentCode();
+	stream << "\tDescription: " << component.getDescription();
+	stream << "\tPrice: " << component.getPrice();
+
+	return stream;
+}
+

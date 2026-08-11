@@ -27,5 +27,4 @@ These take the form of the json object structure likes
     components = "array of objects"
 }
 
-
-TODO: Implement Currency
+TODO: Implement Currency, Fix Product, Implement an iterator, Implement operator<< override for Product, Implement Adding and subtracting for Currency

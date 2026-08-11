@@ -20,21 +20,20 @@ public:
 	const static std::string categoryStrings [static_cast<int>(Product::Category::CATEGORY_MAX)];
 	static std::string_view CategoryToString(Product::Category category);
 	static Product::Category CategoryFromString(std::string str);
-
 public:
-	Product(int, std::string, std::string, std::string, int, Category);
+	Product(int, std::string, std::string, std::string, std::string, int, Category);
 	Product();
 
 	// Accessors
 	int getStockCount() const;
-	Category getCategory() const;
+	std::string getCategory() const;
 
 	// Mutators
 	void setStockCount(int stock);
-	void setCategory(Category category);
+	void setCategory(std::string&);
 
-	void AddComponent(const PCComponent&);
-	void RemoveComponent(const PCComponent&);
+	void AddComponent(const PCComponent*);
+	void RemoveComponent(const PCComponent*);
 private:
 	int m_stockCount;
 	Category m_category;
