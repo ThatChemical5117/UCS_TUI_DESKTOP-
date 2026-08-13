@@ -1,5 +1,7 @@
 Application/.obj
 Application/.dep
+Core/.obj
+Core/.dep
 UnitTests/.obj
 UnitTests/.dep
 bin

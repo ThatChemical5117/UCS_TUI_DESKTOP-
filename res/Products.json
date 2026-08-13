@@ -1,0 +1,15 @@
+[
+    {
+        "_id": 1002,
+		"component_code": "LLPCI7NV_5090",
+        "category": "entry",
+        "description": "Simple PC for light gamming",
+        "name": "Low level pc",
+        "price": "450.65",
+        "stock_count": 100,
+		"components": [
+			"NVIDIA_RTX_5090",
+			"INTEL_i7_11700F"
+		]
+    }
+]
