@@ -1,22 +1,58 @@
 #include <Factory/ProductFactory.h>
-#include <sstream>
+#include <Factory/PCComponentFactory.h>
 
-// Factory method to make an Item (Product) from a line (From csv)
-std::optional<Product> ProductFactory::FromString(const std::vector<std::string>& line)
+#include <iostream>
+
+std::optional<Product> ProductFactory::FromJson(const nlohmann::json& json)
 {
-	if (line.size() < 6)
+
+	Product product;
+	try {
+		product = {
+			json.at("_id"),
+			json.at("name"),
+			json.at("component_code"),
+			json.at("description"),
+			json.at("price"),
+			json.at("stock_count"),
+			json.at("category")
+		};
+		nlohmann::json object = json.at("components");
+
+		for (std::string string: object)
+		{
+			product.AddComponent(string);
+		};
+
+		std::cout << product.getComponentCode() << std::endl;
+
+	} catch (const std::exception& err) {
+		std::cout << "JSON object is malformed: NO OBJECT OUTPUT" << std::endl;
+		std::cout << err.what() << std::endl;
 		return {};
-
-	int key = std::stoi(line.at(0));
-
-	return {{ key, line[1], line[2], line[3], std::stoi(line[4]), Product::CategoryFromString(line[5]) }};
+	}
+	return product;
 };
 
-// Factory method to make a string from an item (Product)
-std::string ProductFactory::ToString(const Product& product)
+nlohmann::json ProductFactory::ToJson(const Product& product)
 {
-	std::stringstream stream;
-	stream << product.getId() << "," << product.getName() << "," << product.getDescription() << "," << product.getPrice() << "," << product.getStockCount() << "," << Product::CategoryToString(product.getCategory());
+	nlohmann::json components_json = nlohmann::json::array();
 
-	return stream.str();
-};
+	for (std::string component: product.getComponents())
+	{
+		components_json.push_back(component);
+	}
+
+	std::cout << "Got too here" << std::endl;
+
+	// Use the existing PCComponent factory method to create the base object part
+	nlohmann::json productJson = PCComponentFactory::ToJson(product);
+
+	// Add components unique to Product
+	productJson["stock_count"] = product.getStockCount();
+	productJson["components"] = components_json;
+
+	return productJson;
+}
+
+

@@ -30,11 +30,10 @@ SRC = $(wildcard $(SRCDIR)/*.cpp)
 OBJ = $(SRC:$(SRCDIR)/%.cpp=$(OBJDIR)/%.o)
 DEP = $(OBJ:$(OBJDIR)/%.o=$(DEPDIR)/%.d)
 
-
 # Compiler and Compiler options
 CXX = g++
-CXXFLAGS += -Wall -I./include -I../vendor/nlohmann-json/include/ -std=c++17
-LDFLAGS =
+CXXFLAGS += -Wall -Wextra -I./include -I../Core/include -I../vendor/nlohmann-json/include/ -std=c++17
+LDFLAGS = -L../bin/$(config) -lcore
 
 # pre-compiled headers options
 

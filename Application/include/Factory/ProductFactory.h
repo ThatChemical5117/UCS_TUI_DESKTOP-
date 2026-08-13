@@ -1,8 +1,8 @@
 #pragma once
-#include <vector>
 #include <optional>
 
-#include <Model/Product.h>
+#include <nlohmann/json.hpp>
+#include <Core/Model/Product.h>
 
 // Static class to hold factory methods
 class ProductFactory
@@ -10,6 +10,6 @@ class ProductFactory
 private:
 	ProductFactory() = default;	
 public:
-	static std::optional<Product> FromString(const std::vector<std::string>& strings);
-	static std::string ToString(const Product& product);
+	static std::optional<Product> FromJson(const nlohmann::json& json);
+	static nlohmann::json ToJson(const Product& product);
 };
