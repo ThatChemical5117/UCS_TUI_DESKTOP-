@@ -8,7 +8,7 @@ endif
 
 #Add All project names, Project name should be the same as the Directory it is in
 # keep adding additional project names after 
-PROJECTS := Application
+PROJECTS := Application Core
 .PHONY: all clean $(PROJECTS) uninstall install UnitTests
 
 all: $(PROJECTS)
@@ -17,7 +17,11 @@ UnitTests:
 	@echo "==== Building ($@) ($(config)) ===="
 	@$(MAKE) --no-print-directory -C $@ -f Makefile config=$(config)
 
-Application: 
+Core:
+	@echo "==== Building ($@) ($(config)) ===="
+	@$(MAKE) --no-print-directory -C $@ -f Makefile config=$(config)
+
+Application: Core
 	@echo "==== Building ($@) ($(config)) ===="
 	@$(MAKE) --no-print-directory -C $@ -f Makefile config=$(config)
 
@@ -34,3 +38,4 @@ uninstall:
 # add a line for each project, use Directory name
 clean:
 	@${MAKE} --no-print-directory -C Application -f Makefile clean
+	@${MAKE} --no-print-directory -C Core -f Makefile clean
