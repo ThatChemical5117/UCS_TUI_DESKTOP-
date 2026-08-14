@@ -4,7 +4,6 @@
 #include <functional>
 #include <optional>
 #include <unordered_map>
-#include <iostream>
 
 // JSON Library
 #include <nlohmann/json.hpp>
@@ -14,36 +13,36 @@
 #include <Core/FileManager.h>
 
 // class definition
-template<typename T>
-class JsonReader: public ReadInterface<T>
+template<typename Type>
+class JsonReader: public ReadInterface<std::unordered_map<std::string, Type>>
 {
 private:
 	FileManager m_file;
-	std::function<std::optional<T> (const nlohmann::json& json)> m_jsonObjectParser;
+	std::function<std::optional<Type> (const nlohmann::json& json)> m_jsonObjectParser;
 public:
 
-	JsonReader(const std::string& filename, std::function<std::optional<T> (const nlohmann::json& json)> jsonObjectParser);
+	JsonReader(const std::string& filename, std::function<std::optional<Type> (const nlohmann::json& json)> jsonObjectParser);
 
-	std::unordered_map<std::string, T> Read() override final;
+	std::unordered_map<std::string, Type> Read() override final;
 };
 
 // ==================================================================================================================================
 // Implementation
-template<typename T>
-JsonReader<T>::JsonReader(const std::string& filename, std::function<std::optional<T> (const nlohmann::json& json)> jsonObjectParser)
+template<typename Type>
+JsonReader<Type>::JsonReader(const std::string& filename, std::function<std::optional<Type> (const nlohmann::json& json)> jsonObjectParser)
 	: m_file { filename, ".json"}, m_jsonObjectParser { jsonObjectParser } {};
 
-template <typename T>
-std::unordered_map<std::string, T> JsonReader<T>::Read()
+template <typename Type>
+std::unordered_map<std::string, Type> JsonReader<Type>::Read()
 {
-	std::unordered_map<std::string, T> storage;
+	std::unordered_map<std::string, Type> storage;
 
 	m_file.Read([&storage, this](std::ifstream& stream) -> void {
 		try{
 			nlohmann::json data = nlohmann::json::parse(stream);
 			for (nlohmann::json& object: data)
 			{
-				std::optional<T> result = m_jsonObjectParser(object);
+				std::optional<Type> result = m_jsonObjectParser(object);
 
 				if (result.has_value())
 					storage.emplace(result.value().getComponentCode(), result.value());

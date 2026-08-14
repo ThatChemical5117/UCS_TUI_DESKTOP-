@@ -9,14 +9,14 @@
 #include <nlohmann/json.hpp>
 
 template <typename T>
-class JsonWriter : public WriteInterface<T>
+class JsonWriter : public WriteInterface<std::unordered_map<std::string, T>>
 {
 private:
 	FileManager m_file;
 	std::function<nlohmann::json (const T&)> m_itemParser;
 public:
 	JsonWriter(const std::string& filename, std::function<nlohmann::json (const T&)> parser);
-	void Write(const std::unordered_map<std::string, T>& input) override final;
+	void Write(const std::unordered_map<std::string, T>& input) const override final;
 };
 
 template <typename T>
@@ -24,7 +24,7 @@ JsonWriter<T>::JsonWriter(const std::string& filename, std::function<nlohmann::j
 	:m_file { filename, ".json" }, m_itemParser { parser } {};
 
 template<typename T>
-void JsonWriter<T>::Write(const std::unordered_map<std::string, T>& input) 
+void JsonWriter<T>::Write(const std::unordered_map<std::string, T>& input) const
 {
 	nlohmann::json json = nlohmann::json::array();
 

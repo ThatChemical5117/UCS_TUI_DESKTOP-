@@ -16,7 +16,7 @@ public:
 	FileManager(const std::string filename, const std::string extension = ".txt");
 
 	void Read(std::function<void (std::ifstream&)> parser);
-	void Write(std::function<void (std::ofstream&)> parser, const std::ofstream::openmode mode = std::ofstream::trunc);
+ 	void Write(std::function<void (std::ofstream&)> parser, const std::ofstream::openmode mode = std::ofstream::trunc);
 
 	~FileManager();
 private:

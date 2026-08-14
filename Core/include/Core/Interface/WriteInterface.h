@@ -4,15 +4,12 @@
  * Write(const std::unordered_map<std::string, T>& input) = 0;
 */
 
-#include <unordered_map>
-#include <string>
-
-template<typename T>
+template<typename Structure>
 class WriteInterface
 {
 public:
 	WriteInterface() = default;
-	virtual void Write(const std::unordered_map<std::string, T>& input) = 0;
+	virtual void Write(const Structure& input) const= 0;
 
 	virtual ~WriteInterface() = default;
 };

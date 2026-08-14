@@ -1,13 +1,23 @@
-#include <Impl/JsonReader.h>
-#include <Factory/PCComponentFactory.h>
-#include <Factory/ProductFactory.h>
-
 #include <Core/Model/PCComponent.h>
-#include <Core/Model/Product.h>
+
+#include "Factory/PCComponentFactory.h"
+#include "Impl/ComponentRepository.h"
+#include "Impl/JsonReader.h"
+
+#include <iostream>
+
+#include <string>
 
 // Main
 int main()
 {
-	JsonReader<Product> reader = { "res/Products.json", ProductFactory::FromJson};
-}
+	JsonReader<PCComponent> reader = { "res/components.json", PCComponentFactory::FromJson};
 
+	ComponentRepository<PCComponent> repo = { &reader };
+
+	//std::function<void (const PCComponent &)> iteratorStrategy);
+	repo.IterateOver([](const PCComponent& component) -> void {
+		std::cout << component << std::endl;
+	});
+
+}
