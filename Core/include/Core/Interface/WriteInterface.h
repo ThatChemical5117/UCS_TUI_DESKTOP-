@@ -9,7 +9,7 @@ class WriteInterface
 {
 public:
 	WriteInterface() = default;
-	virtual void Write(const Structure& input) const= 0;
+	virtual void Write(const Structure& input) = 0;
 
 	virtual ~WriteInterface() = default;
 };

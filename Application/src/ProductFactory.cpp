@@ -23,9 +23,6 @@ std::optional<Product> ProductFactory::FromJson(const nlohmann::json& json)
 		{
 			product.AddComponent(string);
 		};
-
-		std::cout << product.getComponentCode() << std::endl;
-
 	} catch (const std::exception& err) {
 		std::cout << "JSON object is malformed: NO OBJECT OUTPUT" << std::endl;
 		std::cout << err.what() << std::endl;

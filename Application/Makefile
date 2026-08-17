@@ -32,8 +32,8 @@ DEP = $(OBJ:$(OBJDIR)/%.o=$(DEPDIR)/%.d)
 
 # Compiler and Compiler options
 CXX = g++
-CXXFLAGS += -Wall -Wextra -I./include -I../Core/include -I../vendor/nlohmann-json/include/ -std=c++17
-LDFLAGS = -L../bin/$(config) -lcore
+CXXFLAGS += -Wall -Wextra -std=c++17 -I./include -I../Core/include -I../vendor/nlohmann-json/include/ $(shell pkg-config --cflags gtkmm-4.0)
+LDFLAGS = $(shell pkg-config -libs gtkmm-4.0) -L../bin/$(config) -lcore
 
 # pre-compiled headers options
 

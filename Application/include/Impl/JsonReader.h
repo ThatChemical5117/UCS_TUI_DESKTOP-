@@ -8,9 +8,9 @@
 // JSON Library
 #include <nlohmann/json.hpp>
 
-// Custom interface and file classes
-#include <Core/Interface/ReadInterface.h>
-#include <Core/FileManager.h>
+// Interfaces
+#include "Core/Interface/ReadInterface.h"
+#include "Core/Utils/FileManager.h"
 
 // class definition
 template<typename Type>

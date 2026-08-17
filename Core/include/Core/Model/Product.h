@@ -19,6 +19,7 @@ private:
 	};
 
 	const static std::string categoryStrings [static_cast<int>(Product::Category::CATEGORY_MAX)];
+public:
 	static std::string CategoryToString(Product::Category category);
 	static Product::Category CategoryFromString(std::string str);
 public:

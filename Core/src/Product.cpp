@@ -60,13 +60,13 @@ const std::vector<std::string>& Product::getComponents() const
 
 std::ostream& operator<<(std::ostream& stream, const Product& product)
 {
-	stream << "Id: " <<  product.getId() << "\t";
-	stream << "Code: " << product.getComponentCode() << "\t";
-	stream << "Name: " << product.getName() << "\t";
-	stream << "Description: " << product.getDescription() << "\t";
-	stream << "Price: " << product.getPrice() << "\t";
-	stream << "Stock: " << product.getStockCount() << "\t";
-	stream << "Category: " << product.getCategory() << "\n";
+	stream << "ID: " <<  product.getId();
+	stream << "\tName: " << product.getName(); 
+	stream << "\tCode: " << product.getComponentCode();
+	stream << "\tDescription: " << product.getDescription();
+	stream << "\tPrice: " << product.getPrice();
+	stream << "\tStock: " << product.getStockCount();
+	stream << "\tCategory: " << product.getCategory();
 
 
 	stream << "[ ";

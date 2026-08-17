@@ -4,7 +4,8 @@
 #include <nlohmann/json.hpp>
 #include <Core/Model/Product.h>
 
-// Static class to hold factory methods
+// Factory methods to create Products
+
 class ProductFactory
 {
 private:

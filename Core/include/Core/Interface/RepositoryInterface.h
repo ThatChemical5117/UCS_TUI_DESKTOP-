@@ -1,3 +1,4 @@
+#pragma once
 #include "Core/Interface/ReadInterface.h"
 #include <optional>
 #include <functional>
@@ -12,13 +13,14 @@ public:
 	
 	// Access and modifiers
 	virtual void AddItem(const Type&& item) = 0;
-	virtual std::optional<Type> GetItem(const Identifier& id) = 0;
+	virtual std::optional<Type> GetItem(const Identifier& id)const = 0;
 	virtual void UpdateItem(const Type&& item) = 0;
 	virtual void RemoveItem(const Identifier& id) = 0;
 
 	// Access
-	virtual bool isItem(const Identifier& id) = 0;
-	virtual void IterateOver(std::function<void (const Type& item)> iteratorStrategy) = 0;
+	virtual bool isItem(const Identifier& id) const = 0;
+	virtual void IterateOver(std::function<void (const Type& item)> iteratorStrategy) const = 0;
+	virtual void IterateOver(std::function<void (Type& item)> iteratorStrategy) = 0;
 
 	virtual ~RepositoryInterface() = default;
 protected:

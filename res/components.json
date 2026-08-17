@@ -1,9 +1,16 @@
 [
-	{
-		"_id": -1,
-		"name": "RTX 5090",
-		"component_code": "ASUS_NVIDIA_RTX_5090",
-		"description": "Highest tier Nvidia GPU",
-		"price": "5000.00"
-	}
+    {
+        "_id": -2,
+        "component_code": "INTEL_i7_11700F",
+        "description": "11th gen intel CPU. No iGPU",
+        "name": "Intel Core i7 11700F",
+        "price": "149.00"
+    },
+    {
+        "_id": -1,
+        "component_code": "NVIDIA_RTX_5090",
+        "description": "Highest tier Nvidia GPU",
+        "name": "RTX 5090",
+        "price": "5000.00"
+    }
 ]
